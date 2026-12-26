@@ -61,3 +61,9 @@ Taken locally with demo accounts.
 
 ## Future improvements
 Follow system, indexed search, httpOnly cookie sessions, removing unused images from Cloudinary.
+
+## Live demo
+- App: https://socialsphere-rouge.vercel.app
+- API: https://socialsphere-54s6.onrender.com/api
+
+The backend runs on Render's free plan, so the first request can take about a minute.

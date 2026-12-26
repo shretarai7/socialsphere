@@ -1,0 +1,24 @@
+import { Router } from 'express';
+import rateLimit from 'express-rate-limit';
+import auth from '../middleware/auth.js';
+import { image } from '../utils/upload.js';
+import * as u from '../controllers/users.js';
+import * as p from '../controllers/posts.js';
+
+const r = Router();
+const limit = rateLimit({ windowMs: 15 * 60 * 1000, limit: 20, message: { message: 'Too many attempts. Try again in 15 minutes.' } });
+r.post('/auth/register', limit, u.register);
+r.post('/auth/login', limit, u.login);
+r.use(auth);
+r.get('/auth/me', u.me);
+r.put('/users/profile', image, u.updateProfile);
+r.get('/users/search', u.search);
+r.get('/users/suggested', u.suggested);
+r.get('/users/:id', u.profile);
+r.route('/posts').get(p.list).post(image, p.create);
+r.get('/posts/trending', p.trending);
+r.route('/posts/:id').get(p.one).put(p.update).delete(p.remove);
+r.post('/posts/:id/like', p.like);
+r.post('/posts/:id/comments', p.comment);
+r.delete('/posts/:id/comments/:commentId', p.uncomment);
+export default r;
